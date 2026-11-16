@@ -9,8 +9,16 @@
 .bg-blur{position:absolute;inset:-6%;z-index:-1;background-size:cover;background-position:center;filter:blur(28px) brightness(.65);display:none}
 .display-light .bg-blur{filter:blur(28px) brightness(1.1) saturate(.8)}
 .display.has-blur .bg-blur,.preview-screen.has-blur .bg-blur{display:block}
-.display.layout-full .topbar{position:absolute;top:0;left:0;right:0;height:0;min-height:0;padding:0;z-index:7;display:flex!important}
-.display.layout-full #dateText{display:none}
+.display.layout-full .topbar{position:absolute;inset:0;height:auto;min-height:0;padding:0;z-index:7;display:flex!important;pointer-events:none}.display.layout-full .display-actions{pointer-events:auto}
+.display.layout-full #dateText{position:absolute;white-space:nowrap;line-height:1.1;padding:.12em .4em;border-radius:.22em;background:rgba(0,0,0,var(--clock-bg,.55));color:#fff;text-shadow:0 2px 8px #0008;--date-gap:calc(2vh + var(--clock-size,110px)*1.24 + 8px)}
+.display.layout-full.display-light #dateText{background:rgba(255,255,255,var(--clock-bg,.55));color:#172033;text-shadow:none}
+.display.layout-full.no-date #dateText{display:none}
+.display.layout-full.corner-tl #dateText{left:2vw;top:var(--date-gap)}
+.display.layout-full.corner-tr #dateText{right:2vw;top:var(--date-gap)}
+.display.layout-full.corner-bl #dateText{left:2vw;bottom:var(--date-gap)}
+.display.layout-full.corner-br #dateText{right:2vw;bottom:var(--date-gap)}
+.display.layout-full.no-clock.corner-tl #dateText,.display.layout-full.no-clock.corner-tr #dateText{top:2vh}
+.display.layout-full.no-clock.corner-bl #dateText,.display.layout-full.no-clock.corner-br #dateText{bottom:2vh}
 .display.layout-full .display-actions{top:16px;right:16px;transition:opacity .3s}
 .display.layout-full.corner-tr .display-actions{right:auto;left:16px}
 .display.layout-full .image-wrap{position:absolute;inset:0;padding:0;z-index:1}
@@ -28,7 +36,15 @@
 /* admin preview */
 .preview-screen{isolation:isolate}
 .preview-clock[hidden],.preview-date[hidden]{display:none}
-.preview-screen.layout-full .preview-date{display:none}
+.preview-screen.layout-full .preview-date{display:block;position:absolute;z-index:5;height:auto;padding:.12em .4em;border-radius:.22em;background:rgba(0,0,0,var(--clock-bg,.55));color:#fff;white-space:nowrap;--pgap:calc(3% + var(--clock-px,27px)*1.24 + 4px)}
+.preview-screen.layout-full .preview-date[hidden]{display:none}
+.preview-screen.layout-full.preview-light .preview-date{background:rgba(255,255,255,var(--clock-bg,.55));color:#172033}
+.preview-screen.layout-full.corner-tl .preview-date{left:3%;top:var(--pgap)}
+.preview-screen.layout-full.corner-tr .preview-date{right:3%;top:var(--pgap)}
+.preview-screen.layout-full.corner-bl .preview-date{left:3%;bottom:var(--pgap)}
+.preview-screen.layout-full.corner-br .preview-date{right:3%;bottom:var(--pgap)}
+.preview-screen.layout-full.no-clock.corner-tl .preview-date,.preview-screen.layout-full.no-clock.corner-tr .preview-date{top:3%}
+.preview-screen.layout-full.no-clock.corner-bl .preview-date,.preview-screen.layout-full.no-clock.corner-br .preview-date{bottom:3%}
 .preview-screen.layout-full .preview-image-wrap{position:absolute;inset:0;padding:0;z-index:1}
 .preview-screen.layout-full .preview-image-wrap img{width:100%;height:100%;max-width:none!important;max-height:none}
 .preview-screen.layout-full .preview-clock{position:absolute;z-index:4;order:0;min-height:0;padding:.12em .4em;border-radius:.22em;background:rgba(0,0,0,var(--clock-bg,.55));color:#fff}
@@ -36,3 +52,12 @@
 .preview-screen.layout-full.corner-tr .preview-clock{top:3%;right:3%}
 .preview-screen.layout-full.corner-bl .preview-clock{bottom:3%;left:3%}
 .preview-screen.layout-full.corner-br .preview-clock{bottom:3%;right:3%}
+/* ===== Live preview: match the real display (16:9, same proportions, dark by default) ===== */
+.preview-screen{aspect-ratio:16/9;border:0;border-radius:6px;background:#101318;color:#f4f7fb;box-shadow:0 0 0 8px #1a2438,0 15px 30px #1d2a4430;margin:8px}
+.preview-screen.preview-light{background:#fff;color:#172033}
+.preview-date{min-height:0;height:9%;padding:0 4px;font-weight:700;line-height:1.1}
+.preview-image-wrap{padding:.5625% 3%;color:inherit;opacity:1}
+.preview-clock{min-height:0;height:12%;padding:0 3%;font-weight:800}
+.preview-screen.layout-full .preview-clock{height:auto}
+.preview-screen.layout-full.preview-light .preview-clock{background:rgba(255,255,255,var(--clock-bg,.55));color:#172033}
+.preview-screen.preview-light .bg-blur{filter:blur(28px) brightness(1.1) saturate(.8)}
