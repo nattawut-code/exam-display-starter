@@ -8,7 +8,7 @@
   }
   const panel=document.querySelector(".control-panel");
   // Settings controls only: schedule list/add save themselves immediately.
-  const isSetting=el=>el&&!el.closest("#scheduleList,.schedule-add")&&(
+  const isSetting=el=>el&&!el.closest('#scheduleList,.schedule-add,[data-tab-panel="countdown"]')&&(
     el.matches('input[type=range],select,#imageFile')||el.closest('.choice[data-group],.toggle'));
   panel.addEventListener("input",e=>{if(isSetting(e.target))setDirty(true)});
   panel.addEventListener("change",e=>{if(isSetting(e.target))setDirty(true)});

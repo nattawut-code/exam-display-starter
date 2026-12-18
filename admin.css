@@ -138,6 +138,18 @@
 .admin-page .countdown{border-radius:6px}
 .admin-page .countdown strong{font-family:"JetBrains Mono",Consolas,monospace}
 
+/* countdown tab */
+.cd-now{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:var(--r);background:var(--ink);color:#f3f1ec}
+.cd-now span{font-weight:600}
+.cd-now strong{font-family:"JetBrains Mono",Consolas,monospace;font-size:34px;line-height:1}
+.cd-now[data-state=before]{background:#1e3a8a}
+.cd-now[data-state=running]{background:#14532d}
+.cd-now[data-state=over]{background:#991b1b}
+.cd-quick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.cd-quick>span{font-weight:600;font-size:14px}
+.cd-quick>div{display:flex;flex-wrap:wrap;gap:6px}
+.cd-quick .ad-btn{padding:6px 10px;font-size:13px}
+.admin-page [data-tab-panel=countdown] .buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* schedules */
 .admin-page .schedule-add{background:none;border:0;padding:0;margin:0;gap:12px}
 .admin-page .schedule-dates{gap:12px}

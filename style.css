@@ -33,6 +33,24 @@
 .display.layout-full.corner-br .fullscreen-btn{right:auto;left:16px}
 .display.layout-full.idle{cursor:none}
 .display.layout-full.idle .fullscreen-btn{opacity:0;pointer-events:none}
+/* ===== Exam countdown ===== */
+.countdown-bar{order:0;display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;margin:.2em auto .1em;padding:.15em .7em;border-radius:.3em;
+  font-size:calc(min(var(--clock-size,110px),17vw)*.42);font-weight:800;line-height:1.15;background:#ffffff14;color:inherit}
+.countdown-bar[hidden]{display:none}
+.countdown-bar .cd-title{font-size:.62em;font-weight:700;opacity:.85}
+.countdown-bar .cd-label{font-size:.62em;font-weight:700}
+.countdown-bar .cd-time{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.display.clock-bottom .countdown-bar{order:3}
+.countdown-bar[data-state=before]{background:#2563eb33}
+.countdown-bar[data-state=running]{background:#16a34a33}
+.countdown-bar[data-state=warn]{background:#f59e0b;color:#1c1300}
+.countdown-bar[data-state=danger]{background:#dc2626;color:#fff;animation:cd-pulse 1s steps(1) infinite}
+.countdown-bar[data-state=over]{background:#dc2626;color:#fff;animation:cd-pulse 1s steps(1) infinite}
+@keyframes cd-pulse{50%{background:#7f1d1d}}
+.display-light .countdown-bar{background:#0000000d}
+.display.layout-full .countdown-bar{position:absolute;z-index:6;left:50%;bottom:2vh;transform:translateX(-50%);margin:0;background:rgba(0,0,0,var(--clock-bg,.55));color:#fff;text-shadow:0 2px 8px #0008}
+.display.layout-full .countdown-bar[data-state=warn]{background:#f59e0b;color:#1c1300;text-shadow:none}
+.display.layout-full .countdown-bar[data-state=danger],.display.layout-full .countdown-bar[data-state=over]{background:#dc2626;color:#fff}
 /* date off: top bar takes no space, buttons float at the top-right */
 .display.layout-normal.no-date .topbar{padding:0;height:0;min-height:0;position:static}
 .display.no-date .display-actions{position:absolute;top:12px;right:16px;z-index:9}

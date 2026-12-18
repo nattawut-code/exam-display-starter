@@ -39,8 +39,9 @@
       <nav class="tab-nav" role="tablist" aria-label="เมนูตั้งค่า">
         <button class="tab-btn active" type="button" data-tab="image" role="tab" aria-selected="true"><b>1</b><span>รูปหลัก<small>รูปที่ขึ้นจอตามปกติ</small></span></button>
         <button class="tab-btn" type="button" data-tab="schedules" role="tab" aria-selected="false"><b>2</b><span>ตั้งเวลาแสดงรูป<small>รูปที่ขึ้นเฉพาะช่วงเวลา</small></span></button>
-        <button class="tab-btn" type="button" data-tab="display" role="tab" aria-selected="false"><b>3</b><span>จัดหน้าจอ<small>เลย์เอาต์ · ขนาดรูป</small></span></button>
-        <button class="tab-btn" type="button" data-tab="datetime" role="tab" aria-selected="false"><b>4</b><span>นาฬิกาและวันที่<small>ขนาด · ตำแหน่ง · ฟอนต์</small></span></button>
+        <button class="tab-btn" type="button" data-tab="countdown" role="tab" aria-selected="false"><b>3</b><span>นับถอยหลังสอบ<small>เวลาเริ่ม · หมดเวลา</small></span></button>
+        <button class="tab-btn" type="button" data-tab="display" role="tab" aria-selected="false"><b>4</b><span>จัดหน้าจอ<small>เลย์เอาต์ · ขนาดรูป</small></span></button>
+        <button class="tab-btn" type="button" data-tab="datetime" role="tab" aria-selected="false"><b>5</b><span>นาฬิกาและวันที่<small>ขนาด · ตำแหน่ง · ฟอนต์</small></span></button>
       </nav>
 
       <section class="control-panel">
@@ -84,7 +85,33 @@
           </section>
         </div>
 
-        <!-- 3 จัดหน้าจอ -->
+        <!-- 3 นับถอยหลังสอบ -->
+        <div class="tab-panel" data-tab-panel="countdown" hidden>
+          <header class="panel-head"><h2>นับถอยหลังสอบ</h2><p>จอจะแสดง "เริ่มสอบใน" ก่อนเวลาเริ่ม แล้วเปลี่ยนเป็น "เหลือเวลา" ระหว่างสอบ ใกล้หมดเวลาจะเปลี่ยนเป็นสีเหลือง ช่วง 5 นาทีสุดท้ายเป็นสีแดง และเมื่อหมดเวลาจะขึ้น "หมดเวลาสอบ" ค้างไว้ 10 นาที เมนูนี้บันทึกแยกด้วยปุ่มของตัวเอง</p></header>
+          <section class="cd-now" aria-live="polite">
+            <span id="cdNowLabel">ไม่ได้ตั้งเวลานับถอยหลัง</span>
+            <strong id="cdNowValue">--:--</strong>
+          </section>
+          <section class="control-card">
+            <h3>ตั้งเวลาสอบ</h3>
+            <label class="field">ชื่อการสอบ (ขึ้นบนจอ เว้นว่างได้)<input id="cdTitle" type="text" placeholder="เช่น สอบสัมภาษณ์ ภาค ค."></label>
+            <div class="cd-quick"><span>เริ่มตอนนี้ สอบนาน</span><div><button class="ad-btn ad-btn-ghost" type="button" data-minutes="30">30 นาที</button><button class="ad-btn ad-btn-ghost" type="button" data-minutes="60">1 ชม.</button><button class="ad-btn ad-btn-ghost" type="button" data-minutes="90">1.5 ชม.</button><button class="ad-btn ad-btn-ghost" type="button" data-minutes="120">2 ชม.</button><button class="ad-btn ad-btn-ghost" type="button" data-minutes="180">3 ชม.</button></div></div>
+            <div class="schedule-dates">
+              <label>เริ่มสอบ<input id="cdStart" type="datetime-local" step="60"></label>
+              <label>หมดเวลา<input id="cdEnd" type="datetime-local" step="60"></label>
+            </div>
+            <label class="select-label">เตือนสีเหลืองเมื่อเหลือ<select id="cdWarn"><option value="5">5 นาที</option><option value="10">10 นาที</option><option value="15" selected>15 นาที</option><option value="30">30 นาที</option></select></label>
+            <div class="buttons"><button id="cdSave" class="primary" type="button">บันทึกเวลาสอบ</button><button id="cdClear" class="ad-btn ad-btn-danger" type="button">ยกเลิกนับถอยหลัง</button></div>
+            <p id="cdMsg" class="hint"></p>
+          </section>
+          <section class="control-card">
+            <h3>นาฬิกาตรงเวลา</h3>
+            <p id="cdSync" class="hint">กำลังเทียบเวลากับเซิร์ฟเวอร์…</p>
+            <p class="hint">จอแสดงผลเทียบเวลากับเซิร์ฟเวอร์เองทุก 30 นาที ถึงนาฬิกาเครื่องจะเพี้ยน นาฬิกาและเวลานับถอยหลังบนจอก็ยังตรง</p>
+          </section>
+        </div>
+
+        <!-- 4 จัดหน้าจอ -->
         <div class="tab-panel" data-tab-panel="display" hidden>
           <header class="panel-head"><h2>จัดหน้าจอ</h2><p>เลือกรูปแบบหน้าจอก่อน แล้วค่อยปรับขนาดและตำแหน่งรูป</p></header>
           <section class="control-card">
@@ -93,7 +120,7 @@
               <button class="choice layout-card" data-group="layoutMode" data-value="normal" type="button"><i class="lc lc-normal"><em></em><u></u><s></s></i><b>ปกติ</b><small>นาฬิกาแถบบน รูปอยู่ด้านล่าง</small></button>
               <button class="choice layout-card" data-group="layoutMode" data-value="full" type="button"><i class="lc lc-full"><u></u><em></em></i><b>เต็มจอ</b><small>รูปเต็มจอ นาฬิกาลอยที่มุม</small></button>
             </div>
-            <p class="hint">เปิด/ปิดนาฬิกาและวันที่ได้ที่เมนู 4 นาฬิกาและวันที่</p>
+            <p class="hint">เปิด/ปิดนาฬิกาและวันที่ได้ที่เมนู 5 นาฬิกาและวันที่</p>
           </section>
           <section class="control-card">
             <h3>รูป</h3>
@@ -160,5 +187,7 @@
   <script src="supabase.js"></script>
   <script src="admin.js"></script>
   <script src="admin-ux.js"></script>
+  <script src="timesync.js"></script>
+  <script src="admin-countdown.js"></script>
 </body>
 </html>
