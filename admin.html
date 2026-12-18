@@ -4,113 +4,162 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Admin - ตารางสอบ BM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="admin-page">
-  <main class="admin admin-control">
-    <div class="admin-title"><div><p class="eyebrow">EXAM DISPLAY BM </p><h1>จัดการหน้าจอตารางสอบ BM</h1><p class="muted">ปรับแล้วดูผลได้ทันทีจาก LIVE PREVIEW ตั้งค่าละอย่างกดบันทึกด้วยครับ</p></div><a class="open-display" href="index.html" target="_blank">เปิดหน้าจอแสดงผล ↗</a></div>
+  <header class="ad-bar">
+    <div class="ad-brand">
+      <span class="ad-mark">BM</span>
+      <div><strong>จัดการหน้าจอตารางสอบ</strong><small>โรงเรียนเบญจมราชูทิศ</small></div>
+    </div>
+    <div class="ad-bar-right">
+      <p id="authStatus" class="ad-user">กำลังตรวจสอบการเข้าสู่ระบบ…</p>
+      <a class="ad-btn ad-btn-ghost" href="index.html" target="_blank">เปิดหน้าจอแสดงผล ↗</a>
+      <button id="signOut" class="ad-btn ad-btn-ghost" type="button" hidden>ออกจากระบบ</button>
+    </div>
+  </header>
 
-    <section class="control-card" aria-label="เข้าสู่ระบบผู้ดูแล">
+  <main class="admin admin-control">
+    <section class="control-card ad-login" aria-label="เข้าสู่ระบบผู้ดูแล">
       <h2>เข้าสู่ระบบผู้ดูแล</h2>
-      <p id="authStatus" class="hint">กำลังตรวจสอบการเข้าสู่ระบบ…</p>
+      <p class="hint">ใช้อีเมลและรหัสผ่านของผู้ดูแลที่สร้างไว้ใน Supabase</p>
       <div id="signInForm" class="auth-form">
-        <input id="email" type="email" autocomplete="email" placeholder="อีเมลผู้ดูแล">
-        <input id="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน">
-        <button id="signIn" class="secondary" type="button">เข้าสู่ระบบ</button>
+        <label>อีเมล<input id="email" type="email" autocomplete="email" placeholder="อีเมลผู้ดูแล"></label>
+        <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+        <button id="signIn" class="primary" type="button">เข้าสู่ระบบ</button>
       </div>
-      <button id="signOut" class="secondary" type="button" hidden>ออกจากระบบ</button>
     </section>
 
     <div id="adminControls" class="control-layout" hidden>
+      <nav class="tab-nav" role="tablist" aria-label="เมนูตั้งค่า">
+        <button class="tab-btn active" type="button" data-tab="image" role="tab" aria-selected="true"><b>1</b><span>รูปหลัก<small>รูปที่ขึ้นจอตามปกติ</small></span></button>
+        <button class="tab-btn" type="button" data-tab="schedules" role="tab" aria-selected="false"><b>2</b><span>ตั้งเวลาแสดงรูป<small>รูปที่ขึ้นเฉพาะช่วงเวลา</small></span></button>
+        <button class="tab-btn" type="button" data-tab="display" role="tab" aria-selected="false"><b>3</b><span>จัดหน้าจอ<small>เลย์เอาต์ · ขนาดรูป</small></span></button>
+        <button class="tab-btn" type="button" data-tab="datetime" role="tab" aria-selected="false"><b>4</b><span>นาฬิกาและวันที่<small>ขนาด · ตำแหน่ง · ฟอนต์</small></span></button>
+      </nav>
+
       <section class="control-panel">
-        <div class="tab-nav" role="tablist">
-          <button class="tab-btn active" type="button" data-tab="image" role="tab" aria-selected="true">🖼️ รูปตารางสอบ</button>
-          <button class="tab-btn" type="button" data-tab="display" role="tab" aria-selected="false">👁️ การแสดงผล</button>
-          <button class="tab-btn" type="button" data-tab="datetime" role="tab" aria-selected="false">🕒 วันที่ & นาฬิกา</button>
-          <button class="tab-btn" type="button" data-tab="schedules" role="tab" aria-selected="false">📅 ชุดตารางสอบ</button>
-        </div>
-
+        <!-- 1 รูปหลัก -->
         <div class="tab-panel" data-tab-panel="image">
+          <header class="panel-head"><h2>รูปหลัก</h2><p>รูปนี้ขึ้นจอตลอดเวลาที่ไม่มีรูปจากเมนู "ตั้งเวลาแสดงรูป" ควรเป็นรูปทั่วไป เช่นโลโก้หรือป้ายต้อนรับ</p></header>
           <section class="control-card">
-            <h2>อัปโหลดรูป (ชุดหลัก)</h2>
-            <label class="file-picker" for="imageFile">เลือกรูปจากเครื่อง<input id="imageFile" type="file" accept="image/*"></label>
-            <p class="hint">เลือกไฟล์แล้ว Preview จะเปลี่ยนทันที กดเผยแพร่เพื่ออัปโหลดขึ้น Supabase</p><div class="buttons"><button id="deleteMainImage" class="secondary" type="button">🗑️ ลบรูปชุดหลัก</button></div>
-          </section>
-          <section class="control-card">
-            <h2>ตำแหน่งและขนาดรูป</h2>
-            <div class="choice-group"><span>ตำแหน่งรูป</span><div><button class="choice" data-group="imagePosition" data-value="top" type="button">บน</button><button class="choice" data-group="imagePosition" data-value="center" type="button">กลาง</button><button class="choice" data-group="imagePosition" data-value="bottom" type="button">ล่าง</button></div></div>
-            <label class="range-label">ขนาด <output id="imageValue">90</output>%<input id="imageSize" type="range" min="40" max="200" value="90"></label>
-<div class="choice-group"><span>จัดแนวซ้าย / ขวา</span><div><button class="choice" data-group="imageAlign" data-value="left" type="button">ซ้าย</button><button class="choice" data-group="imageAlign" data-value="center" type="button">กลาง</button><button class="choice" data-group="imageAlign" data-value="right" type="button">ขวา</button></div></div>
-<div class="choice-group"><span>การแสดงรูป</span><div><button class="choice" data-group="imageFit" data-value="contain" type="button">พอดีภาพ</button><button class="choice" data-group="imageFit" data-value="cover" type="button">เต็มพื้นที่</button><button class="choice" data-group="imageFit" data-value="blur" type="button">พอดี + พื้นหลังเบลอ</button></div></div>
-<label class="range-label">เลื่อนซ้าย / ขวา <output id="imageOffsetXValue">0</output> px<input id="imageOffsetX" type="range" min="-800" max="800" value="0"></label>
-<label class="range-label">เลื่อนขึ้น / ลง <output id="imageOffsetYValue">0</output> px<input id="imageOffsetY" type="range" min="-800" max="800" value="0"></label>
+            <label class="file-picker" for="imageFile"><span class="fp-icon">＋</span><span><b>เลือกรูปจากเครื่อง</b><small>JPG / PNG · ระบบย่อขนาดให้อัตโนมัติ</small></span><input id="imageFile" type="file" accept="image/*"></label>
+            <ol class="steps"><li>เลือกรูป แล้วดูผลที่ตัวอย่างด้านขวา</li><li>กด <b>บันทึกและเผยแพร่</b> ด้านล่าง จอจะเปลี่ยนภายในไม่กี่วินาที</li></ol>
+            <div class="buttons"><button id="deleteMainImage" class="ad-btn ad-btn-danger" type="button">ลบรูปหลัก</button></div>
           </section>
         </div>
 
-        <div class="tab-panel" data-tab-panel="display" hidden>
-          <section class="control-card">
-            <h2>รูปแบบหน้าจอ</h2>
-            <div class="choice-group"><span>เลย์เอาต์</span><div><button class="choice" data-group="layoutMode" data-value="normal" type="button">ปกติ</button><button class="choice" data-group="layoutMode" data-value="full" type="button">เต็มจอ + นาฬิกามุม</button></div></div>
-            <p class="hint">โหมด "เต็มจอ": รูปเต็มทั้งหน้าจอ นาฬิกากับวันที่เป็นป้ายลอยที่มุมเดียวกัน (ตั้งมุม/ขนาด/ความเข้มได้ในแท็บ วันที่ & นาฬิกา) ปิดวันที่หรือนาฬิกาได้ที่สวิตช์ด้านล่าง โหมดนี้จะไม่ใช้ตัวตั้งขนาด/ตำแหน่งรูป (ยังเลื่อนซ้าย-ขวา/ขึ้น-ลงได้)</p>
-          </section>
-          <section class="control-card">
-            <h2>เปิด/ปิดองค์ประกอบ</h2>
-            <div class="switch-row"><span>แสดงวันที่</span><button class="toggle" type="button" data-setting="showDate" aria-pressed="true"><i></i><b>เปิด</b></button></div>
-            <div class="switch-row"><span>แสดงนาฬิกา</span><button class="toggle" type="button" data-setting="showClock" aria-pressed="true"><i></i><b>เปิด</b></button></div>
-          </section>
-        </div>
-
-        <div class="tab-panel" data-tab-panel="datetime" hidden>
-          <section class="control-card"><h2>วันที่</h2><label class="range-label">ขนาดตัวอักษร <output id="dateSizeValue">36</output> px<input id="dateSize" type="range" min="18" max="80" value="36"></label><label class="range-label">เลื่อนขึ้น / ลง <output id="dateOffsetValue">0</output> px<input id="dateOffset" type="range" min="-300" max="300" value="0"></label></section>
-          <section class="control-card">
-            <h2>นาฬิกา</h2>
-            <div class="choice-group"><span>ตำแหน่งแนวตั้ง</span><div><button class="choice" data-group="clockPosition" data-value="top" type="button">ด้านบน</button><button class="choice" data-group="clockPosition" data-value="bottom" type="button">ด้านล่าง</button></div></div>
-            <div class="choice-group"><span>จัดแนว</span><div><button class="choice" data-group="clockAlign" data-value="left" type="button">ซ้าย</button><button class="choice" data-group="clockAlign" data-value="center" type="button">กลาง</button><button class="choice" data-group="clockAlign" data-value="right" type="button">ขวา</button></div></div>
-            <label class="range-label">ขนาด <output id="clockValue">110</output> px<input id="clockSize" type="range" min="40" max="220" value="110"></label>
-            <label class="range-label">เลื่อนขึ้น / ลง <output id="clockOffsetValue">0</output> px<input id="clockOffset" type="range" min="-300" max="300" value="0"></label>
-            <div class="choice-group"><span>มุมนาฬิกา (โหมดเต็มจอ)</span><div><button class="choice" data-group="clockCorner" data-value="tl" type="button">บนซ้าย</button><button class="choice" data-group="clockCorner" data-value="tr" type="button">บนขวา</button><button class="choice" data-group="clockCorner" data-value="bl" type="button">ล่างซ้าย</button><button class="choice" data-group="clockCorner" data-value="br" type="button">ล่างขวา</button></div></div>
-            <label class="range-label">ความเข้มพื้นหลังนาฬิกา (โหมดเต็มจอ) <output id="clockBgValue">55</output>%<input id="clockBg" type="range" min="0" max="100" value="55"></label>
-            <label class="select-label">ฟอนต์นาฬิกา<select id="clockFont"><option value="system">มาตรฐาน</option><option value="serif">ทางการ</option><option value="mono">ดิจิทัล</option><option value="thai">ไทยอ่านง่าย</option></select></label>
-          </section>
-        </div>
-
+        <!-- 2 ตั้งเวลา -->
         <div class="tab-panel" data-tab-panel="schedules" hidden>
+          <header class="panel-head"><h2>ตั้งเวลาแสดงรูป</h2><p>รูปในรายการนี้จะขึ้นแทนรูปหลักเฉพาะช่วงเวลาที่กำหนด หมดเวลาแล้วจอกลับไปแสดงรูปหลักเอง การเพิ่ม แก้ หรือลบในเมนูนี้มีผลทันที ไม่ต้องกดบันทึก</p></header>
           <section class="broadcast-status" aria-live="polite">
-            <div class="broadcast-label"><span></span> ON AIR</div>
+            <div class="broadcast-label"><span></span> ON AIR ตอนนี้</div>
             <div id="onAirTitle" class="broadcast-title">กำลังตรวจสอบตาราง...</div>
             <p id="onAirDetail" class="broadcast-detail"></p>
             <div class="countdown"><span id="countdownLabel">ตารางถัดไป</span><strong id="countdownValue">--:--:--</strong><small id="countdownDetail"></small></div>
           </section>
           <section class="control-card">
-            <h2>สไลด์โชว์ (เมื่อมีหลายชุด)</h2>
-            <label class="range-label">สลับรูปทุก <output id="slideshowSecondsValue">8</output> วินาที<input id="slideshowSeconds" type="range" min="3" max="60" value="8"></label>
-            <p class="hint">ถ้ามีตารางสอบที่ "กำลังแสดง" มากกว่า 1 ชุด จอจะสลับรูปให้อัตโนมัติตามเวลานี้</p>
-          </section>
-          <section class="control-card" aria-label="จัดการชุดตารางสอบหลายชุด">
-            <h2>ชุดตารางสอบ (หลายชุด / ตั้งเวลาแสดงอัตโนมัติ)</h2>
-            <p class="hint">อัปโหลดได้หลายชุด เช่น แยกตามชั้น/ห้องสอบ ตั้งวันที่เริ่ม-สิ้นสุดเพื่อให้ระบบแสดงอัตโนมัติตามช่วงวันที่ (เว้นว่างไว้ = แสดงตลอด) ใช้ปุ่ม ↑ ↓ เพื่อจัดลำดับการสลับรูป</p>
+            <h3>เพิ่มรูปตามเวลา</h3>
             <div class="schedule-add">
-              <label class="file-picker" for="scheduleFile">เลือกรูปชุดใหม่<input id="scheduleFile" type="file" accept="image/*"></label>
-              <input id="scheduleTitle" type="text" placeholder="ชื่อชุด เช่น ม.1 อาคาร 2">
+              <label class="file-picker" for="scheduleFile"><span class="fp-icon">＋</span><span><b>เลือกรูป</b><small>เช่น ตารางสอบวันอาทิตย์</small></span><input id="scheduleFile" type="file" accept="image/*"></label>
+              <label class="field">ชื่อ (ไว้ดูในรายการ)<input id="scheduleTitle" type="text" placeholder="เช่น สอบสัมภาษณ์ อาคาร 5"></label>
               <div class="schedule-dates">
-                <label>เริ่มแสดง (วันที่และเวลา)<input id="scheduleStart" type="datetime-local"></label>
-                <label>ถึง (วันที่และเวลา)<input id="scheduleEnd" type="datetime-local"></label>
+                <label>เริ่มแสดง<input id="scheduleStart" type="datetime-local"></label>
+                <label>หยุดแสดง<input id="scheduleEnd" type="datetime-local"></label>
               </div>
-              <button id="scheduleAdd" class="primary" type="button">เพิ่มชุดตารางสอบ</button>
+              <p class="hint">เว้นว่างได้ = แสดงตลอด แต่แนะนำให้ใส่เวลาหยุดเสมอ จะได้ไม่มีรูปเก่าค้างบนจอ</p>
+              <button id="scheduleAdd" class="primary" type="button">เพิ่มเข้ารายการ</button>
             </div>
+          </section>
+          <section class="control-card">
+            <h3>รายการทั้งหมด</h3>
+            <p class="hint">ถ้ามีหลายรูปอยู่ในช่วงเวลาเดียวกัน จอจะสลับรูปตามลำดับ ใช้ ↑ ↓ เพื่อจัดลำดับ</p>
             <div id="scheduleList" class="schedule-list"></div>
+            <label class="range-label">สลับรูปทุก <output id="slideshowSecondsValue">8</output> วินาที<input id="slideshowSeconds" type="range" min="3" max="60" value="8"></label>
           </section>
         </div>
 
-        <div class="buttons"><button id="saveSettings" class="secondary" type="button">บันทึกการตั้งค่า</button><button id="publish" class="primary" type="button">เผยแพร่รูปและการตั้งค่า</button></div>
-        <p id="status" role="status"></p>
+        <!-- 3 จัดหน้าจอ -->
+        <div class="tab-panel" data-tab-panel="display" hidden>
+          <header class="panel-head"><h2>จัดหน้าจอ</h2><p>เลือกรูปแบบหน้าจอก่อน แล้วค่อยปรับขนาดและตำแหน่งรูป</p></header>
+          <section class="control-card">
+            <h3>รูปแบบหน้าจอ</h3>
+            <div class="layout-pick">
+              <button class="choice layout-card" data-group="layoutMode" data-value="normal" type="button"><i class="lc lc-normal"><em></em><u></u><s></s></i><b>ปกติ</b><small>นาฬิกาแถบบน รูปอยู่ด้านล่าง</small></button>
+              <button class="choice layout-card" data-group="layoutMode" data-value="full" type="button"><i class="lc lc-full"><u></u><em></em></i><b>เต็มจอ</b><small>รูปเต็มจอ นาฬิกาลอยที่มุม</small></button>
+            </div>
+            <div class="switch-row"><span>แสดงวันที่</span><button class="toggle" type="button" data-setting="showDate" aria-pressed="true"><i></i><b>เปิด</b></button></div>
+            <div class="switch-row"><span>แสดงนาฬิกา</span><button class="toggle" type="button" data-setting="showClock" aria-pressed="true"><i></i><b>เปิด</b></button></div>
+          </section>
+          <section class="control-card">
+            <h3>รูป</h3>
+            <div class="choice-group"><span>การแสดงรูป</span><div><button class="choice" data-group="imageFit" data-value="contain" type="button">พอดีภาพ</button><button class="choice" data-group="imageFit" data-value="cover" type="button">เต็มพื้นที่ (ตัดขอบ)</button><button class="choice" data-group="imageFit" data-value="blur" type="button">พอดี + พื้นหลังเบลอ</button></div></div>
+            <div class="only-normal">
+              <label class="range-label">ขนาดรูป <output id="imageValue">90</output>%<input id="imageSize" type="range" min="40" max="200" value="90"></label>
+              <div class="choice-group"><span>แนวตั้ง</span><div><button class="choice" data-group="imagePosition" data-value="top" type="button">บน</button><button class="choice" data-group="imagePosition" data-value="center" type="button">กลาง</button><button class="choice" data-group="imagePosition" data-value="bottom" type="button">ล่าง</button></div></div>
+              <div class="choice-group"><span>แนวนอน</span><div><button class="choice" data-group="imageAlign" data-value="left" type="button">ซ้าย</button><button class="choice" data-group="imageAlign" data-value="center" type="button">กลาง</button><button class="choice" data-group="imageAlign" data-value="right" type="button">ขวา</button></div></div>
+            </div>
+            <details class="fine">
+              <summary>ปรับละเอียด (เลื่อนรูปทีละพิกเซล)</summary>
+              <label class="range-label">เลื่อนซ้าย / ขวา <output id="imageOffsetXValue">0</output> px<input id="imageOffsetX" type="range" min="-800" max="800" value="0"></label>
+              <label class="range-label">เลื่อนขึ้น / ลง <output id="imageOffsetYValue">0</output> px<input id="imageOffsetY" type="range" min="-800" max="800" value="0"></label>
+              <button class="ad-btn ad-btn-ghost reset-range" type="button" data-reset="imageOffsetX,imageOffsetY">คืนค่าเป็น 0</button>
+            </details>
+          </section>
+        </div>
+
+        <!-- 4 นาฬิกาและวันที่ -->
+        <div class="tab-panel" data-tab-panel="datetime" hidden>
+          <header class="panel-head"><h2>นาฬิกาและวันที่</h2><p>ขนาดตัวเลขบนจอจริง วัดที่ความกว้างจอ 1920px</p></header>
+          <section class="control-card">
+            <h3>นาฬิกา</h3>
+            <label class="range-label">ขนาด <output id="clockValue">110</output> px<input id="clockSize" type="range" min="40" max="220" value="110"></label>
+            <label class="select-label">ฟอนต์<select id="clockFont"><option value="system">มาตรฐาน</option><option value="serif">ทางการ</option><option value="mono">ดิจิทัล</option><option value="thai">ไทยอ่านง่าย</option></select></label>
+            <div class="only-normal">
+              <div class="choice-group"><span>อยู่ที่</span><div><button class="choice" data-group="clockPosition" data-value="top" type="button">ด้านบน</button><button class="choice" data-group="clockPosition" data-value="bottom" type="button">ด้านล่าง</button></div></div>
+              <div class="choice-group"><span>จัดแนว</span><div><button class="choice" data-group="clockAlign" data-value="left" type="button">ซ้าย</button><button class="choice" data-group="clockAlign" data-value="center" type="button">กลาง</button><button class="choice" data-group="clockAlign" data-value="right" type="button">ขวา</button></div></div>
+            </div>
+            <div class="only-full">
+              <div class="choice-group"><span>มุมจอ</span><div class="corner-grid"><button class="choice" data-group="clockCorner" data-value="tl" type="button">↖ บนซ้าย</button><button class="choice" data-group="clockCorner" data-value="tr" type="button">↗ บนขวา</button><button class="choice" data-group="clockCorner" data-value="bl" type="button">↙ ล่างซ้าย</button><button class="choice" data-group="clockCorner" data-value="br" type="button">↘ ล่างขวา</button></div></div>
+              <label class="range-label">ความเข้มป้ายพื้นหลัง <output id="clockBgValue">55</output>%<input id="clockBg" type="range" min="0" max="100" value="55"></label>
+            </div>
+          </section>
+          <section class="control-card">
+            <h3>วันที่</h3>
+            <label class="range-label">ขนาดตัวอักษร <output id="dateSizeValue">36</output> px<input id="dateSize" type="range" min="18" max="80" value="36"></label>
+          </section>
+          <section class="control-card">
+            <details class="fine">
+              <summary>ปรับละเอียด (เลื่อนนาฬิกา / วันที่ขึ้นลง)</summary>
+              <p class="hint">ปกติควรเป็น 0 ถ้าตั้งค่าไว้มาก พื้นที่ของรูปจะเล็กลง</p>
+              <label class="range-label">เลื่อนนาฬิกาขึ้น / ลง <output id="clockOffsetValue">0</output> px<input id="clockOffset" type="range" min="-300" max="300" value="0"></label>
+              <label class="range-label">เลื่อนวันที่ขึ้น / ลง <output id="dateOffsetValue">0</output> px<input id="dateOffset" type="range" min="-300" max="300" value="0"></label>
+              <button class="ad-btn ad-btn-ghost reset-range" type="button" data-reset="clockOffset,dateOffset">คืนค่าเป็น 0</button>
+            </details>
+          </section>
+        </div>
       </section>
 
-      <aside class="live-preview"><div class="preview-heading"><span></span> LIVE PREVIEW</div><p id="previewScheduleLabel" class="preview-schedule-label">ตัวอย่างการแสดงผล</p><div id="previewScreen" class="preview-screen"><div id="previewBlur" class="bg-blur"></div><header id="previewDate" class="preview-date">กำลังโหลด...</header><div id="previewImageWrap" class="preview-image-wrap"><img id="previewImage" alt="ตัวอย่างตารางสอบ" hidden><div id="previewEmpty">ยังไม่ได้เลือกรูป</div></div><div id="previewClock" class="preview-clock">00:00:00</div></div></aside>
+      <aside class="live-preview">
+        <div class="preview-heading"><span></span> ตัวอย่างหน้าจอ</div>
+        <p id="previewScheduleLabel" class="preview-schedule-label">ตัวอย่างการแสดงผล</p>
+        <div id="previewScreen" class="preview-screen"><div id="previewBlur" class="bg-blur"></div><header id="previewDate" class="preview-date">กำลังโหลด...</header><div id="previewImageWrap" class="preview-image-wrap"><img id="previewImage" alt="ตัวอย่างตารางสอบ" hidden><div id="previewEmpty">ยังไม่ได้เลือกรูป</div></div><div id="previewClock" class="preview-clock">00:00:00</div></div>
+        <div class="save-bar">
+          <p id="dirtyNote" class="dirty-note">ยังไม่มีการเปลี่ยนแปลง</p>
+          <button id="publish" class="primary" type="button">บันทึกและเผยแพร่</button>
+          <button id="saveSettings" type="button" hidden>บันทึกการตั้งค่า</button>
+          <p id="status" role="status"></p>
+        </div>
+      </aside>
     </div>
   </main>
   <script src="supabase.js"></script>
   <script src="admin.js"></script>
+  <script src="admin-ux.js"></script>
 </body>
 </html>
