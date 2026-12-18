@@ -37,6 +37,8 @@
 /* normal layout: clock grows with its font so it never spills over the date; image never wider than the screen */
 .display.layout-normal .clock{height:auto;min-height:12vh;padding-top:.05em;padding-bottom:.05em}
 .display.layout-normal .image-wrap img{max-width:min(var(--image-size,90%),100%)}
+/* clock never wider than the screen (8 chars ≈ 5em) */
+.display .clock{font-size:min(var(--clock-size,110px),17vw)}
 /* admin preview */
 .preview-screen{isolation:isolate}
 .preview-clock[hidden],.preview-date[hidden]{display:none}
