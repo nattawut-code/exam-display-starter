@@ -93,8 +93,7 @@
               <button class="choice layout-card" data-group="layoutMode" data-value="normal" type="button"><i class="lc lc-normal"><em></em><u></u><s></s></i><b>ปกติ</b><small>นาฬิกาแถบบน รูปอยู่ด้านล่าง</small></button>
               <button class="choice layout-card" data-group="layoutMode" data-value="full" type="button"><i class="lc lc-full"><u></u><em></em></i><b>เต็มจอ</b><small>รูปเต็มจอ นาฬิกาลอยที่มุม</small></button>
             </div>
-            <div class="switch-row"><span>แสดงวันที่</span><button class="toggle" type="button" data-setting="showDate" aria-pressed="true"><i></i><b>เปิด</b></button></div>
-            <div class="switch-row"><span>แสดงนาฬิกา</span><button class="toggle" type="button" data-setting="showClock" aria-pressed="true"><i></i><b>เปิด</b></button></div>
+            <p class="hint">เปิด/ปิดนาฬิกาและวันที่ได้ที่เมนู 4 นาฬิกาและวันที่</p>
           </section>
           <section class="control-card">
             <h3>รูป</h3>
@@ -117,7 +116,7 @@
         <div class="tab-panel" data-tab-panel="datetime" hidden>
           <header class="panel-head"><h2>นาฬิกาและวันที่</h2><p>ขนาดตัวเลขบนจอจริง วัดที่ความกว้างจอ 1920px</p></header>
           <section class="control-card">
-            <h3>นาฬิกา</h3>
+            <div class="card-head"><h3>นาฬิกา</h3><button class="toggle" type="button" data-setting="showClock" aria-pressed="true" aria-label="แสดงนาฬิกา"><i></i><b>เปิด</b></button></div>
             <label class="range-label">ขนาด <output id="clockValue">110</output> px<input id="clockSize" type="range" min="40" max="220" value="110"></label>
             <label class="select-label">ฟอนต์<select id="clockFont"><option value="system">มาตรฐาน</option><option value="serif">ทางการ</option><option value="mono">ดิจิทัล</option><option value="thai">ไทยอ่านง่าย</option></select></label>
             <div class="only-normal">
@@ -130,7 +129,7 @@
             </div>
           </section>
           <section class="control-card">
-            <h3>วันที่</h3>
+            <div class="card-head"><h3>วันที่</h3><button class="toggle" type="button" data-setting="showDate" aria-pressed="true" aria-label="แสดงวันที่"><i></i><b>เปิด</b></button></div>
             <label class="range-label">ขนาดตัวอักษร <output id="dateSizeValue">36</output> px<input id="dateSize" type="range" min="18" max="80" value="36"></label>
           </section>
           <section class="control-card">

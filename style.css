@@ -31,9 +31,13 @@
 .display.layout-full.corner-br .clock{bottom:2vh;right:2vw}
 .display.layout-full .fullscreen-btn{z-index:8;transition:opacity .3s}
 .display.layout-full.corner-br .fullscreen-btn{right:auto;left:16px}
-.display.idle{cursor:none}
-.display-actions,.fullscreen-btn{transition:opacity .3s}
-.display.idle .display-actions,.display.idle .fullscreen-btn{opacity:0;pointer-events:none}
+.display.layout-full.idle{cursor:none}
+.display.layout-full.idle .fullscreen-btn{opacity:0;pointer-events:none}
+/* date off: top bar takes no space, buttons float at the top-right */
+.display.layout-normal.no-date .topbar{padding:0;height:0;min-height:0;position:static}
+.display.no-date .display-actions{position:absolute;top:12px;right:16px;z-index:9}
+/* admin/theme buttons stay reachable; just faded while idle */
+.display.layout-full.idle .display-actions{opacity:.45}
 /* normal layout: clock grows with its font so it never spills over the date */
 .display.layout-normal .clock{height:auto;min-height:0;padding-top:0;padding-bottom:0}
 .display.layout-normal .topbar{height:auto;min-height:0;padding:2px 8px}

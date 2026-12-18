@@ -93,10 +93,16 @@
 .lc-full{padding:0}.lc-full u{border-radius:0}
 .lc-full em{position:absolute;top:8%;right:6%;width:32%;height:18%;background:#000a;border:1px solid #fff8}
 
+/* card header with on/off switch */
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.card-head h3{margin:0!important}
+.admin-page .control-card:has(.card-head .toggle:not(.is-on))>:not(.card-head){opacity:.4;pointer-events:none}
 /* toggles */
 .admin-page .switch-row{padding:10px 0;border-top:1px solid #f0ece5;font-weight:600;font-size:14px}
 .admin-page .toggle{background:#e3ded4;color:var(--muted)}
-.admin-page .toggle.is-on{background:var(--accent);color:#fff}
+.admin-page .toggle.is-on{background:var(--accent);color:#fff;flex-direction:row-reverse;padding:5px 5px 5px 10px}
+.admin-page .toggle.is-on i{transform:none}
+.admin-page .toggle b{text-align:center}
 
 /* ranges */
 .admin-page .range-label{font-weight:600;font-size:14px;margin-top:14px}
@@ -148,7 +154,7 @@
 
 /* preview + save bar */
 .admin-page .live-preview{position:sticky;top:80px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:none}
-.admin-page .preview-heading{color:var(--muted);font-size:13px;font-weight:700}
+.admin-page .preview-heading{letter-spacing:0;color:var(--muted);font-size:13px;font-weight:700}
 .admin-page .preview-heading span{background:var(--onair)}
 .admin-page .preview-screen{margin:8px 4px 4px;box-shadow:0 0 0 6px #2a3038}
 .save-bar{display:grid;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
