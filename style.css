@@ -31,8 +31,12 @@
 .display.layout-full.corner-br .clock{bottom:2vh;right:2vw}
 .display.layout-full .fullscreen-btn{z-index:8;transition:opacity .3s}
 .display.layout-full.corner-br .fullscreen-btn{right:auto;left:16px}
-.display.layout-full.idle{cursor:none}
-.display.layout-full.idle .display-actions,.display.layout-full.idle .fullscreen-btn{opacity:0;pointer-events:none}
+.display.idle{cursor:none}
+.display-actions,.fullscreen-btn{transition:opacity .3s}
+.display.idle .display-actions,.display.idle .fullscreen-btn{opacity:0;pointer-events:none}
+/* normal layout: clock grows with its font so it never spills over the date; image never wider than the screen */
+.display.layout-normal .clock{height:auto;min-height:12vh;padding-top:.05em;padding-bottom:.05em}
+.display.layout-normal .image-wrap img{max-width:min(var(--image-size,90%),100%)}
 /* admin preview */
 .preview-screen{isolation:isolate}
 .preview-clock[hidden],.preview-date[hidden]{display:none}
